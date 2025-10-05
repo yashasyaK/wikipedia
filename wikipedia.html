@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolls-Royce Limited - Wikipedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family:  sans-serif;
+            background-color: #ffffff;
+            line-height: 1.6;
+            color: #202122;
+        }
+
+        .top-bar {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #a2a9b1;
+            padding: 5px 0;
+            font-size: 12px;
+        }
+
+        .top-bar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-left a, .top-bar-right a {
+            color: #202122;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.2s;
+        }
+
+        .top-bar-left a:hover, .top-bar-right a:hover {
+            color: #0645ad;
+        }
+
+        /* Header */
+        header {
+            background-color: #ffffff;
+            padding: 10px 0;
+            border-bottom: 1px solid #a2a9b1;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            transition: opacity 0.3s;
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        .wiki-text {
+            font-size: 26px;
+            font-weight: normal;
+            color: #000;
+            text-decoration: none;
+            font-family:  serif;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #a2a9b1;
+            border-radius: 2px;
+            padding: 6px 10px;
+            background-color: #ffffff;
+            transition: border-color 0.3s;
+        }
+
+        .search-box:hover {
+            border-color: #72777d;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 2px;
+            width: 180px;
+            font-size: 13px;
+        }
+        nav {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #a2a9b1;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 1px;
+        }
+
+        .nav-item {
+            padding: 10px 15px;
+            color: #0645ad;
+            text-decoration: none;
+            font-size: 13px;
+            background-color: transparent;
+            border: 1px solid transparent;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #ffffff;
+            border-color: #a2a9b1;
+            border-bottom-color: #ffffff;
+        }
+
+        .nav-item.active {
+            background-color: #ffffff;
+            border-color: #a2a9b1;
+            border-bottom-color: #ffffff;
+            color: #202122;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+        }
+
+        .sidebar-left {
+            font-size: 13px;
+        }
+
+        .sidebar-left h3 {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 15px 0 8px;
+            color: #202122;
+        }
+
+        .sidebar-left a {
+            display: block;
+            color: #0645ad;
+            text-decoration: none;
+            padding: 3px 0;
+            transition: color 0.2s;
+        }
+
+        .sidebar-left a:hover {
+            text-decoration: underline;
+        }
+
+        .main-content {
+            min-width: 0;
+        }
+        h1.article-title {
+            font-size: 32px;
+            font-family: "Linux Libertine", Georgia, Times, serif;
+            font-weight: normal;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+
+        .article-subtitle {
+            font-size: 13px;
+            color: #54595d;
+            margin-bottom: 15px;
+        }
+        .infobox {
+            width: 280px;
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            font-size: 13px;
+            line-height: 1.5;
+            float: right;
+            margin: 0 0 15px 15px;
+            clear: right;
+        }
+
+        .infobox-title {
+            background-color: #d6e9f8;
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 6px;
+            border-bottom: 1px solid #a2a9b1;
+            transition: background-color 0.3s;
+        }
+
+        .infobox-title:hover {
+            background-color: #c0dff0;
+        }
+
+        .infobox-subtitle {
+            text-align: center;
+            font-size: 11px;
+            padding: 6px;
+            border-bottom: 1px solid #a2a9b1;
+            background-color: #f0f0f0;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .infobox-image {
+            text-align: center;
+            padding: 10px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #a2a9b1;
+            transition: transform 0.3s;
+        }
+
+        .infobox-image:hover {
+            transform: scale(1.02);
+        }
+
+        .infobox-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .infobox-caption {
+            font-size: 11px;
+            color: #54595d;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .infobox-row {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 8px;
+            padding: 5px 8px;
+            border-bottom: 1px solid #e8e8e8;
+            transition: background-color 0.3s;
+        }
+
+        .infobox-row:hover {
+            background-color: #eaf3ff;
+        }
+
+        .infobox-label {
+            font-weight: bold;
+            color: #202122;
+        }
+
+        .infobox-data {
+            color: #202122;
+        }
+
+        .infobox-section-title {
+            background-color: #e8f4f8;
+            font-weight: bold;
+            padding: 5px 8px;
+            border-bottom: 1px solid #a2a9b1;
+            font-size: 12px;
+        }
+        .toc {
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            padding: 10px;
+            margin: 20px 0;
+            display: inline-block;
+            min-width: 280px;
+            transition: box-shadow 0.3s;
+        }
+
+        .toc:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .toc-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #a2a9b1;
+        }
+
+        .toc-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .toc-list li {
+            padding: 3px 5px;
+            font-size: 13px;
+            transition: background-color 0.3s;
+        }
+
+        .toc-list li:hover {
+            background-color: #eaf3ff;
+        }
+
+        .toc-list a {
+            color: #0645ad;
+            text-decoration: none;
+        }
+
+        .toc-list a:hover {
+            text-decoration: underline;
+        }
+
+        .toc-number {
+            margin-right: 6px;
+        }
+        h2 {
+            font-size: 21px;
+            font-family: "Linux Libertine", Georgia, Times, serif;
+            font-weight: normal;
+            border-bottom: 1px solid #a2a9b1;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            padding-bottom: 3px;
+        }
+
+        h3 {
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        a {
+            color: #0645ad;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:visited {
+            color: #0b0080;
+        }
+        ul, ol {
+            margin-left: 28px;
+            margin-bottom: 12px;
+        }
+
+        li {
+            margin-bottom: 4px;
+            padding: 2px 4px;
+            transition: background-color 0.3s;
+        }
+
+        li:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* References */
+        .reference {
+            font-size: 11px;
+            color: #0645ad;
+            vertical-align: super;
+            transition: color 0.3s;
+        }
+
+        .reference:hover {
+            color: #0b0080;
+        }
+        .edit-section {
+            float: right;
+            font-size: 12px;
+            color: #0645ad;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .edit-section:hover {
+            color: #0b0080;
+            text-decoration: underline;
+        }
+        .article-image {
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            padding: 3px;
+            margin: 12px 0;
+            transition: box-shadow 0.3s;
+        }
+
+        .article-image:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        .article-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .image-caption {
+            font-size: 12px;
+            color: #54595d;
+            padding: 4px;
+            text-align: left;
+        }
+        .categories {
+            margin-top: 25px;
+            padding-top: 12px;
+            border-top: 1px solid #a2a9b1;
+            font-size: 12px;
+        }
+
+        .categories a {
+            display: inline-block;
+            margin: 3px 5px 3px 0;
+            padding: 2px 8px;
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            border-radius: 2px;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .categories a:hover {
+            background-color: #eaf3ff;
+            border-color: #0645ad;
+        }
+        footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid #a2a9b1;
+            padding: 18px 0;
+            margin-top: 35px;
+            font-size: 11px;
+            color: #54595d;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #0645ad;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-left {
+                display: none;
+            }
+
+            .infobox {
+                float: none;
+                margin: 20px auto;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="top-bar-left">
+                ☰ Main menu
+            </div>
+            <div class="top-bar-right">
+                <a href="#">Create account</a>
+                <a href="#">Log in</a>
+            </div>
+        </div>
+    </div>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <a href="#">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Wikipedia-logo-v2.svg/103px-Wikipedia-logo-v2.svg.png" alt="Wikipedia" class="logo">
+                </a>
+                <a href="#" class="wiki-text">Wikipedia</a>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Search Wikipedia">
+                <span>🔍</span>
+            </div>
+        </div>
+    </header>
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="nav-item active">Article</a>
+            <a href="#" class="nav-item">Talk</a>
+            <a href="#" class="nav-item">Read</a>
+            <a href="#" class="nav-item">Edit</a>
+            <a href="#" class="nav-item">View history</a>
+            <a href="#" class="nav-item">Tools ▼</a>
+        </div>
+    </nav>
+    <div class="container">
+        <aside class="sidebar-left">
+            <h3>Tools</h3>
+            <a href="#">Languages</a>
+            <a href="#">Topic map</a>
+            <a href="#">My notes</a>
+            <a href="#">Ask WikiPal</a>
+            
+            <h3>General</h3>
+            <a href="#">What links here</a>
+            <a href="#">Related changes</a>
+            <a href="#">Upload file</a>
+            <a href="#">Special pages</a>
+            <a href="#">Permanent link</a>
+            <a href="#">Page information</a>
+            <a href="#">Cite this page</a>
+            <a href="#">Get shortened URL</a>
+            <a href="#">Download QR code</a>
+            
+            <h3>Print/export</h3>
+            <a href="#">Download as PDF</a>
+            <a href="#">Printable version</a>
+        </aside>
+        <main class="main-content">
+            <h1 class="article-title">Rolls-Royce Limited</h1>
+            <div class="article-subtitle">From Wikipedia, the free encyclopedia</div>
+            <aside class="infobox">
+                <div class="infobox-title">Rolls-Royce Limited</div>
+                <div class="infobox-subtitle">
+                    'Rolls-Royce Limited' (1906–71)<br>
+                    'Rolls-Royce (1971) Limited' (1971–77)<br>
+                    'Rolls-Royce Limited' (1977–86)<br>
+                    'Rolls-Royce plc' (1986)
+                </div>
+                
+                <div class="infobox-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Osmaston_Rolls-Royce.jpg/500px-Osmaston_Rolls-Royce.jpg" alt="Rolls-Royce logo">
+                    <div class="infobox-caption">Company logo</div>
+                </div>
+
+                <div class="infobox-row">
+                    <div class="infobox-label">Type</div>
+                    <div class="infobox-data">
+                        1906: <a href="#">private limited company</a><br>
+                        1907: <a href="#">public limited company</a><br>
+                        1971: <a href="#">state-owned company</a>
+                    </div>
+                </div>
+
+                <div class="infobox-row">
+                    <div class="infobox-label">Industry</div>
+                    <div class="infobox-data">
+                        Automobiles<br>
+                        Civil and military aero-engines<br>
+                        Marine propulsion systems<br>
+                        Power generation equipment
+                    </div>
+                </div>
+
+                <div class="infobox-row">
+                    <div class="infobox-label">Founded</div>
+                    <div class="infobox-data">
+                        1906 (as a private company)<br>
+                        1971 (as a state-owned company)
+                    </div>
+                </div>
+
+                <div class="infobox-row">
+                    <div class="infobox-label">Founder</div>
+                    <div class="infobox-data">
+                        <a href="#">Charles Rolls</a><br>
+                        <a href="#">Henry Royce</a>
+                    </div>
+                </div>
+
+                <div class="infobox-row">
+                    <div class="infobox-label">Defunct</div>
+                    <div class="infobox-data">
+                        1971: voluntary <a href="#">receivership</a><br>
+                        (most assets were bought by the <a href="#">British government</a>)
+                    </div>
+                </div>
+
+                <div class="infobox-row">
+                    <div class="infobox-label">Fate</div>
+                    <div class="infobox-data">
+                        State-owned company until:<br>
+                        • Motors sold to <a href="#">Vickers</a> (1980)<br>
+                        • Aerospace sold to the public as <a href="#">Rolls-Royce plc</a> (1987)
+                    </div>
+                </div>
+
+                <div class="infobox-row">
+                    <div class="infobox-label">Successors</div>
+                    <div class="infobox-data">
+                        Automotive: <a href="#">Rolls-Royce Motors</a><br>
+                        Aerospace: <a href="#">Rolls-Royce Holdings</a>
+                    </div>
+                </div>
+
+                <div class="infobox-row">
+                    <div class="infobox-label">Headquarters</div>
+                    <div class="infobox-data">
+                        <a href="#">Manchester</a>, United Kingdom
+                    </div>
+                </div>
+
+                <div class="infobox-row">
+                    <div class="infobox-label">Key people</div>
+                    <div class="infobox-data">
+                        <a href="#">Charles Rolls</a><br>
+                        <a href="#">Henry Royce</a><br>
+                        <a href="#">Claude Johnson</a>
+                    </div>
+                </div>
+
+                <div class="infobox-row">
+                    <div class="infobox-label">Products</div>
+                    <div class="infobox-data">
+                        Automobiles<br>
+                        Civil and military aero-engines<br>
+                        Marine propulsion systems<br>
+                        Power generation equipment
+                    </div>
+                </div>
+            </aside>
+            <p><strong>Rolls-Royce Limited</strong> was a British <a href="#">luxury car</a> and later an <a href="#">aero-engine</a> manufacturing business established in 1904 in <a href="#">Manchester</a> by the partnership of <a href="#">Charles Rolls</a> and <a href="#">Henry Royce</a>. Building on Royce's good reputation established with his <a href="#">cranes</a>, they quickly developed a reputation for superior engineering by manufacturing luxury cars. The business was incorporated as "Rolls-Royce Limited" in 1906, and a new factory in <a href="#">Derby</a> was opened in 1908. The <a href="#">First World War</a> brought the company into manufacturing aero-engines. Joint development of <a href="#">jet engines</a> began in 1940, and they entered production in 1944.<span class="reference">[1]</span> Rolls-Royce has since built an enduring reputation for the development and manufacturing of engines for military and commercial aircraft.</p>
+
+            <p>In the late 1960s, Rolls-Royce was adversely affected by the mismanaged development of its advanced <a href="#">RB211</a> jet engine and consequent cost over-runs, though it ultimately proved a great success. In 1971, the owners were obliged to liquidate their business. The useful portions were bought by a new <a href="#">government-owned company</a> named "Rolls-Royce (1971) Limited", which continued the core business but sold the holdings in <a href="#">British Aircraft Corporation</a> (BAC) almost immediately and transferred ownership of the profitable but now financially insignificant car division to <a href="#">Rolls-Royce Motors Holdings Limited</a>, which it sold to <a href="#">Vickers</a> in 1980.</p>
+
+            <p>The Rolls-Royce business remained nationalised until 1987 when, after having renamed the company to "Rolls-Royce plc", the <a href="#">British government</a> sold it to the public in a <a href="#">share offering</a>. Rolls-Royce plc still owns and operates Rolls-Royce's principal business, although, since 2003, it is technically a subsidiary of <a href="#">Rolls-Royce Holdings plc</a>, a listed <a href="#">holding company</a>.</p>
+            <div class="toc">
+                <div class="toc-title">Contents</div>
+                <ul class="toc-list">
+                    <li><a href="#origins"><span class="toc-number">1</span>Origins and early models</a></li>
+                    <li><a href="#incorporation"><span class="toc-number">2</span>Incorporation and growth</a></li>
+                    <li><a href="#silver-ghost"><span class="toc-number">3</span>Silver Ghost</a></li>
+                    <li><a href="#aero-engines"><span class="toc-number">4</span>Aero engines</a></li>
+                    <li><a href="#wwi"><span class="toc-number">5</span>World War I</a></li>
+                    <li><a href="#merlin"><span class="toc-number">6</span>The Merlin engine</a></li>
+                    <li><a href="#receivership"><span class="toc-number">7</span>1971 Receivership</a></li>
+                    <li><a href="#privatisation"><span class="toc-number">8</span>1987 Privatisation</a></li>
+                    <li><a href="#products"><span class="toc-number">9</span>Products</a></li>
+                    <li><a href="#references"><span class="toc-number">10</span>References</a></li>
+                </ul>
+            </div>
+            <h2 id="origins">
+                <span class="edit-section">[edit]</span>
+                Origins and early models
+            </h2>
+
+            <div class="article-image" style="float: right; width: 280px; margin: 0 0 15px 15px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Royce.jpg" alt="Henry Royce">
+                <div class="image-caption">Henry Royce, co-founder of Rolls-Royce</div>
+            </div>
+
+            <p><a href="#">Henry Royce</a> started an electrical and mechanical business in Manchester in 1884. He was first introduced to motor cars via a small <a href="#">De Dion-Bouton</a> four-wheeler that had been purchased for him by business partner Ernest Claremont. In 1902 or 1903 he purchased a 1901 model two cylinder 10 hp <a href="#">Decauville</a>.<span class="reference">[2]</span> While Decauville had an excellent reputation at the time, Royce with his fascination for all things mechanical found many things that did not meet his high standards and so he began making improvements.</p>
+
+            <p>Testing of the first engine on a dynamo began on 16 September 1903.<span class="reference">[3]</span> The first assembled car was completed by 1 April 1904 and taken by Royce for a 30 miles (48 km) drive to his home in Knutsford and back. The third car was sold to one of the other company fellow directors, Henry Edmunds. Edmunds was a friend of <a href="#">Charles Rolls</a> who was proprietor of an early motor car dealership, C.S. Rolls & Co. in <a href="#">Fulham</a> selling imported models.</p>
+
+            <h3>The partnership agreement</h3>
+            <p>In spite of his preference for three- or four-cylinder cars, Rolls was impressed with the Royce 10, and in a subsequent agreement on 23 December 1904 agreed to take all the cars Royce could make. There would be four models:<span class="reference">[5]</span></p>
+
+            <ul>
+                <li>a 10 hp (7.5 kW), two-cylinder model selling at £395, about £50,000 in 2021,<span class="reference">[6]</span></li>
+                <li>a 15 hp (11 kW) three-cylinder model selling at £500, about £60,000 in 2021,<span class="reference">[6]</span></li>
+                <li>a 20 hp (15 kW) four-cylinder model selling at £650, about £70,000 in 2021,<span class="reference">[6]</span></li>
+                <li>a 30 hp (22 kW) six-cylinder model selling at £890, about £100,000 in 2021.<span class="reference">[6]</span></li>
+            </ul>
+            <h2 id="incorporation">
+                <span class="edit-section">[edit]</span>
+                Incorporation and growth
+            </h2>
+
+            <p>In 1906 Rolls and Royce formalised their partnership by creating Rolls-Royce Limited, which was registered on 15 March 1906 with capital of £60,000 with Royce appointed chief engineer and works director on a salary of £1,250 per annum plus 4% of the profits in excess of £10,000.<span class="reference">[7]</span></p>
+
+            <p>The need to increase the company's capital had been mainly driven by the need for bigger premises if they were to increase production. After considering sites in Manchester, <a href="#">Coventry</a>, <a href="#">Bradford</a> and <a href="#">Leicester</a>, it was an offer from <a href="#">Derby</a>'s council of cheap electricity that resulted in the decision to acquire a 12.7 acres site on the southern edge of that city.</p>
+            <h2 id="silver-ghost">
+                <span class="edit-section">[edit]</span>
+                Silver Ghost
+            </h2>
+
+            <div class="article-image" style="float: left; width: 300px; margin: 0 15px 15px 0;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/RollsRoyceSilverGhostAx201.jpg" alt="Silver Ghost">
+                <div class="image-caption">40/50 chassis with body</div>
+            </div>
+
+            <p>During 1906 Royce had been developing an improved <a href="#">six-cylinder</a> model with more power than the <a href="#">Rolls-Royce 30 hp</a>. Initially designated the 40/50 hp, this was Rolls-Royce's first all-new model. In March 1908, <a href="#">Claude Johnson</a>, Commercial Managing Director, succeeded in persuading Royce and the other directors that Rolls-Royce should concentrate exclusively on the new model.</p>
+
+            <p>Johnson had an early example finished in silver and named, as if it were a yacht, Silver Ghost. Unofficially the press and public immediately picked up and used Silver Ghost for all the 40/50 cars made until the introduction of the 40/50 Phantom in 1925.</p>
+
+            <p>The new 40/50
